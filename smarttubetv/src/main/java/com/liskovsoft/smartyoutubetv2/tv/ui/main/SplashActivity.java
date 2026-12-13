@@ -14,6 +14,7 @@ public class SplashActivity extends MotherActivity implements SplashView {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!LoginActivity.isLoggedIn(this)) { startActivity(new android.content.Intent(this, LoginActivity.class)); finish(); return; }
 
         mNewIntent = getIntent();
 

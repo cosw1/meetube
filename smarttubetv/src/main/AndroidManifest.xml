@@ -79,6 +79,7 @@
 
         <!-- This activity's name used inside atv channels -->
         <!-- More info: com.liskovsoft.leanbackassistant.utils.AppUtil -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:exported="true"
@@ -130,6 +131,7 @@
         </activity>
 
         <!-- Alt app launcher icon -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity-alias android:label="@string/app_name"
                         android:icon="@mipmap/app_icon_alt"
                         android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivityAlt"
@@ -147,6 +149,7 @@
         <!-- noHistory is essential for dialogs. Because otherwise you'll see previous dialog content when opening. -->
         <!-- screenOrientation="behind" is important too. This fix crashes on Android 8 (api 26) and above, except few devices. -->
         <!-- More info about behind: https://stackoverflow.com/a/52426009/1279056 -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivity"
                   android:noHistory="true"
                   android:excludeFromRecents="true"
@@ -156,6 +159,7 @@
                   android:theme="@style/App.Theme.Leanback.Preferences"/>
 
         <!-- Android 8 fallback -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivityOpaque"
             android:noHistory="true"
             android:excludeFromRecents="true"
@@ -165,23 +169,27 @@
             android:theme="@style/App.Theme.Leanback.Preferences.Opaque"/>
 
         <!-- The library's translucent theme crashes on some Android 8 (api 26) devices: Only fullscreen opaque activities can request orientation -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.jakewharton.processphoenix.PhoenixActivity"
             android:theme="@android:style/Theme.Black.NoTitleBar"
             tools:replace="android:theme"
             tools:ignore="MissingClass"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseActivity"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.channel.ChannelActivity"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.channeluploads.ChannelUploadsActivity"
             android:launchMode="singleInstance"
@@ -190,6 +198,7 @@
 
         <!-- Remove to fix Sony wake up bug? android:turnScreenOn="true" -->
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackActivity"
             android:launchMode="singleInstance"
@@ -200,24 +209,28 @@
             android:showWhenLocked="true"
             android:theme="@style/App.Theme.Leanback.Player"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.search.tags.SearchTagsActivity"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInActivity"
                   android:launchMode="singleInstance"
                   android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
                   android:screenOrientation="unspecified"
                   android:theme="@style/App.Theme.Leanback.GuidedStep"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.adddevice.AddDeviceActivity"
                   android:launchMode="singleInstance"
                   android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
                   android:screenOrientation="unspecified"
                   android:theme="@style/App.Theme.Leanback.GuidedStep"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.webbrowser.WebBrowserActivity"
             android:launchMode="singleInstance"
@@ -226,6 +239,7 @@
 
         <!-- BEGIN Launchers (used inside tvQuickActions. Don't rename them or move!) -->
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.HomeLauncherActivity"
             android:logo="@drawable/icon_home"
@@ -236,6 +250,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.NewsLauncherActivity"
             android:logo="@drawable/icon_news"
@@ -246,6 +261,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.MusicLauncherActivity"
             android:logo="@drawable/icon_music"
@@ -256,6 +272,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.GamesLauncherActivity"
             android:logo="@drawable/icon_gaming"
@@ -266,6 +283,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.ChannelsLauncherActivity"
             android:logo="@drawable/icon_channels"
@@ -276,6 +294,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.SubscriptionsLauncherActivity"
             android:logo="@drawable/icon_subscriptions"
@@ -286,6 +305,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.HistoryLauncherActivity"
             android:logo="@drawable/icon_history"
@@ -296,6 +316,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.PlaylistsLauncherActivity"
             android:logo="@drawable/icon_playlist"
@@ -306,6 +327,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified"/>
 
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.launchers.SearchLauncherActivity"
             android:logo="@drawable/action_search"
