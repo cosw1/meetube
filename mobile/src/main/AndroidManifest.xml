@@ -56,6 +56,10 @@
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:exported="true"
@@ -79,6 +83,10 @@
              gets onCreate; it routes (SplashPresenter chain), finishes, and the empty
              excludeFromRecents task evaporates, leaving no record to dedupe against.
              ViewManager adds FLAG_ACTIVITY_NEW_TASK, so routed views land in the main task. -->
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
