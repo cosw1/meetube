@@ -15,6 +15,7 @@ public class SplashActivity extends MotherActivity implements SplashView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (!LoginActivity.isLoggedIn(this)) { startActivity(new android.content.Intent(this, LoginActivity.class)); finish(); return; }
+        if (!LoginActivity.isLoggedIn(this)) { startActivity(new android.content.Intent(this, LoginActivity.class)); finish(); return; }
 
         com.liskovsoft.smartyoutubetv2.common.misc.NetPath.log(
                 "splash onCreate data=" + (getIntent() != null ? getIntent().getDataString() : null));
