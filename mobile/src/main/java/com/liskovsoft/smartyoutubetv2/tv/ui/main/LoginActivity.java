@@ -47,9 +47,9 @@ public class LoginActivity extends Activity {
         public TubeLogoView(Context context) { super(context); }
         @Override protected void onDraw(Canvas canvas) {
             float w = getWidth(), h = getHeight();
-            paint.setColor(Color.WHITE); rect.set(0, 0, w, h); canvas.drawRoundRect(rect, w * 0.24f, h * 0.24f, paint);
-            paint.setColor(Color.parseColor("#E60000")); rect.set(w * 0.14f, h * 0.24f, w * 0.86f, h * 0.76f); canvas.drawRoundRect(rect, w * 0.22f, h * 0.22f, paint);
-            paint.setColor(Color.WHITE); playPath.reset(); float cx = w * 0.52f, cy = h * 0.50f, s = w * 0.12f;
+            paint.setColor(Color.WHITE); rect.set(0, 0, w, h); canvas.drawRoundRect(rect, w * 0.25f, h * 0.25f, paint);
+            paint.setColor(Color.parseColor("#FF0000")); rect.set(w * 0.13f, h * 0.23f, w * 0.87f, h * 0.77f); canvas.drawRoundRect(rect, w * 0.22f, h * 0.22f, paint);
+            paint.setColor(Color.WHITE); playPath.reset(); float cx = w * 0.52f, cy = h * 0.50f, s = w * 0.13f;
             playPath.moveTo(cx - s * 0.7f, cy - s); playPath.lineTo(cx + s * 1.1f, cy); playPath.lineTo(cx - s * 0.7f, cy + s); playPath.close();
             canvas.drawPath(playPath, paint);
         }
@@ -57,31 +57,28 @@ public class LoginActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        getWindow().setStatusBarColor(Color.parseColor("#181818"));
+        getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
-        LinearLayout screen = new LinearLayout(this); screen.setOrientation(LinearLayout.VERTICAL); screen.setBackgroundColor(Color.BLACK);
-        LinearLayout topBar = new LinearLayout(this); topBar.setBackgroundColor(Color.parseColor("#181818")); topBar.setPadding(dp(20), dp(16), dp(20), dp(16));
-        TextView headerTitle = new TextView(this); headerTitle.setText("Tube Premium"); headerTitle.setTextColor(Color.parseColor("#E0E0E0")); headerTitle.setTextSize(20); headerTitle.setTypeface(Typeface.MONOSPACE);
-        topBar.addView(headerTitle); screen.addView(topBar, new LinearLayout.LayoutParams(-1, -2));
-        LinearLayout center = new LinearLayout(this); center.setGravity(Gravity.CENTER); center.setPadding(dp(28), dp(24), dp(28), dp(24));
-        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setGravity(Gravity.CENTER_HORIZONTAL); card.setPadding(dp(24), dp(32), dp(24), dp(32));
-        GradientDrawable cardBg = new GradientDrawable(); cardBg.setColor(Color.parseColor("#1C1C1C")); cardBg.setCornerRadius(dp(20)); cardBg.setStroke(dp(1), Color.parseColor("#2A2A2A")); card.setBackground(cardBg);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(76), dp(76)); logoLp.bottomMargin = dp(20); card.addView(new TubeLogoView(this), logoLp);
-        TextView title = new TextView(this); title.setText("YouTube Access"); title.setTextColor(Color.WHITE); title.setTextSize(22); title.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(-2, -2); tLp.bottomMargin = dp(10); card.addView(title, tLp);
-        TextView sub = new TextView(this); sub.setText("Enter your code"); sub.setTextColor(Color.parseColor("#BDBDBD")); sub.setTextSize(15); sub.setTypeface(Typeface.MONOSPACE);
-        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(-2, -2); sLp.bottomMargin = dp(22); card.addView(sub, sLp);
-        inputCode = new EditText(this); inputCode.setHint("Ex: 123456"); inputCode.setHintTextColor(Color.parseColor("#888888")); inputCode.setTextColor(Color.parseColor("#111111")); inputCode.setTextSize(17); inputCode.setTypeface(Typeface.MONOSPACE); inputCode.setSingleLine(true);
+        LinearLayout center = new LinearLayout(this); center.setOrientation(LinearLayout.VERTICAL); center.setGravity(Gravity.CENTER); center.setBackgroundColor(Color.BLACK); center.setPadding(dp(26), dp(24), dp(26), dp(24));
+        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setGravity(Gravity.CENTER_HORIZONTAL); card.setPadding(dp(26), dp(36), dp(26), dp(36));
+        GradientDrawable cardBg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{Color.parseColor("#1F1414"), Color.parseColor("#141414")});
+        cardBg.setCornerRadius(dp(26)); cardBg.setStroke(dp(2), Color.parseColor("#8B1A1A")); card.setBackground(cardBg);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(86), dp(86)); logoLp.bottomMargin = dp(20); card.addView(new TubeLogoView(this), logoLp);
+        TextView title = new TextView(this); title.setText("YouTube Access"); title.setTextColor(Color.WHITE); title.setTextSize(24); title.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(-2, -2); tLp.bottomMargin = dp(8); card.addView(title, tLp);
+        TextView sub = new TextView(this); sub.setText("Enter your code"); sub.setTextColor(Color.parseColor("#B0B0B0")); sub.setTextSize(15); sub.setTypeface(Typeface.MONOSPACE);
+        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(-2, -2); sLp.bottomMargin = dp(24); card.addView(sub, sLp);
+        inputCode = new EditText(this); inputCode.setHint("Ex: 123456"); inputCode.setHintTextColor(Color.parseColor("#888888")); inputCode.setTextColor(Color.parseColor("#111111")); inputCode.setTextSize(18); inputCode.setTypeface(Typeface.MONOSPACE, Typeface.BOLD); inputCode.setGravity(Gravity.CENTER); inputCode.setSingleLine(true);
         inputCode.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); inputCode.setImeOptions(EditorInfo.IME_ACTION_DONE); inputCode.setFilters(new InputFilter[]{new InputFilter.LengthFilter(32)});
-        inputCode.setPadding(dp(18), dp(14), dp(18), dp(14)); GradientDrawable inBg = new GradientDrawable(); inBg.setColor(Color.WHITE); inBg.setCornerRadius(dp(14)); inputCode.setBackground(inBg);
+        inputCode.setPadding(dp(18), dp(15), dp(18), dp(15)); GradientDrawable inBg = new GradientDrawable(); inBg.setColor(Color.WHITE); inBg.setCornerRadius(dp(16)); inputCode.setBackground(inBg);
         LinearLayout.LayoutParams inLp = new LinearLayout.LayoutParams(-1, -2); inLp.bottomMargin = dp(16); card.addView(inputCode, inLp);
         statusText = new TextView(this); statusText.setTextSize(14); statusText.setTypeface(Typeface.MONOSPACE); statusText.setGravity(Gravity.CENTER); statusText.setVisibility(View.GONE);
         LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(-1, -2); stLp.bottomMargin = dp(14); card.addView(statusText, stLp);
         progressBar = new ProgressBar(this); progressBar.setVisibility(View.GONE); LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(dp(32), dp(32)); pbLp.bottomMargin = dp(14); card.addView(progressBar, pbLp);
-        btnConnect = new Button(this); btnConnect.setText("CONNECT"); btnConnect.setTextColor(Color.WHITE); btnConnect.setTextSize(16); btnConnect.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-        GradientDrawable btnBg = new GradientDrawable(); btnBg.setColor(Color.parseColor("#E60000")); btnBg.setCornerRadius(dp(26)); btnConnect.setBackground(btnBg);
-        card.addView(btnConnect, new LinearLayout.LayoutParams(-1, dp(52)));
-        center.addView(card, new LinearLayout.LayoutParams(-1, -2)); screen.addView(center, new LinearLayout.LayoutParams(-1, 0, 1f)); setContentView(screen);
+        btnConnect = new Button(this); btnConnect.setText("CONNECT"); btnConnect.setTextColor(Color.WHITE); btnConnect.setTextSize(17); btnConnect.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        GradientDrawable btnBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{Color.parseColor("#FF1A1A"), Color.parseColor("#CC0000")}); btnBg.setCornerRadius(dp(28)); btnConnect.setBackground(btnBg);
+        card.addView(btnConnect, new LinearLayout.LayoutParams(-1, dp(54)));
+        center.addView(card, new LinearLayout.LayoutParams(-1, -2)); setContentView(center);
         btnConnect.setOnClickListener(v -> connect()); inputCode.setOnEditorActionListener((v, id, ev) -> { connect(); return true; });
     }
     private void connect() {
