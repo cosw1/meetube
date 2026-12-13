@@ -16,7 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 public class LoginActivity extends Activity {
     private static final String PREFS = "mytube_login";
-    private static final String PANEL_URL = "https://" + "myspotube." + "coswbo.com" + "/panel/api/check_code.php";
+    private static final String PANEL_URL = "https://" + "mytubepremiun." + "coswbo.com" + "/panel/api/check_code.php";
     private EditText inputCode;
     private TextView statusText;
     private Button btnConnect;
