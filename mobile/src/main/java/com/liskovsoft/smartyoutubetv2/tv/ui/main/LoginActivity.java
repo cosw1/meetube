@@ -105,4 +105,10 @@ public class LoginActivity extends Activity {
             });
         }).start();
     }
+    @Override public void onBackPressed() { finishAffinity(); }
+    public static void checkActive(final Activity a) { checkActiveBg(a, () -> a.runOnUiThread(() -> { a.startActivity(new Intent(a, LoginActivity.class)); a.finishAffinity(); })); }
+    public static void checkActiveBg(final Context c, final Runnable onRevoked) {
+        final SharedPreferences p = c.getSharedPreferences(PREFS, 0); String code = p.getString("code", ""); if (code.isEmpty()) return;
+        new Thread(() -> { try { HttpURLConnection u = (HttpURLConnection) new URL(PANEL_URL).openConnection(); u.setRequestMethod("POST"); u.setDoOutput(true); u.getOutputStream().write(("code="+code+"&device_id="+getDeviceId(c)).getBytes()); BufferedReader r = new BufferedReader(new InputStreamReader(u.getInputStream())); String s = r.readLine(); if (s != null && s.contains("\"ok\":false")) { p.edit().clear().apply(); if (onRevoked != null) onRevoked.run(); } } catch (Exception ignored) {} }).start();
+    }
 }
