@@ -299,7 +299,7 @@ public final class CarMediaService extends MediaLibraryService {
         @Override
         public ListenableFuture<LibraryResult<MediaItem>> onGetLibraryRoot(@NonNull MediaLibrarySession session,
                 @NonNull MediaSession.ControllerInfo browser, @Nullable LibraryParams params) {
-            com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.checkActiveBg(CarMediaService.this, null); if (!com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.isLoggedIn(CarMediaService.this)) return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_AUTHENTICATION_EXPIRED)); if (params != null && params.isRecent) {
+            com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.checkActiveBg(CarMediaService.this, null); if (!com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.isLoggedIn(CarMediaService.this)) return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_NOT_SUPPORTED)); if (params != null && params.isRecent) {
                 // The phone's media controls ask this to offer a "resume" card: MeeTube has none.
                 return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_NOT_SUPPORTED));
             }
