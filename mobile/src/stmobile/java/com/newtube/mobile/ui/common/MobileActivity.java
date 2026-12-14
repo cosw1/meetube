@@ -442,7 +442,7 @@ public abstract class MobileActivity extends MotherActivity {
 
     @Override
     protected void onResume() {
-        super.onResume();
+        super.onResume(); if (!com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.isLoggedIn(this)) { startActivity(new android.content.Intent(this, com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.class)); finishAffinity(); return; } com.liskovsoft.smartyoutubetv2.tv.ui.main.LoginActivity.checkActive(this);
         HighRefresh.apply(this); // MEETUBE(performance): back from Settings with it changed
 
         // Mandatory: keeps the ViewManager back-stack/parent lookup correct.
