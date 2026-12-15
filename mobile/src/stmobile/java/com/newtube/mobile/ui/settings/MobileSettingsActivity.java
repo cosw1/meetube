@@ -53,7 +53,7 @@ public class MobileSettingsActivity extends MobileActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState); showSubBanner();
         setContentView(R.layout.activity_mobile_settings);
 
         registerBackHandler(this::handleBack);
@@ -135,5 +135,18 @@ public class MobileSettingsActivity extends MobileActivity {
         } else {
             finish();
         }
+    }
+    private void showSubBanner() {
+        android.content.SharedPreferences p = getSharedPreferences("mytube_login", 0);
+        String c = p.getString("code", "---");
+        String e = p.getString("expires_at", "");
+        if (e.isEmpty()) e = "Activo";
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("Suscripcion Activa")
+            .setMessage("Codigo: " + c + "\nVence: " + e + "\n\nRenovar al WhatsApp: +591 64134823\nWeb: https://coswbo.com")
+            .setPositiveButton("WhatsApp", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me" + c))))
+            .setNeutralButton("Abrir Web", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://coswbo.com"))))
+            .setNegativeButton("Cerrar", null)
+            .show();
     }
 }
