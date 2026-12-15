@@ -143,9 +143,9 @@ public class MobileSettingsActivity extends MobileActivity {
         if (e.isEmpty()) e = "Activo";
         new android.app.AlertDialog.Builder(this)
             .setTitle("Informacion de perfil")
-            .setMessage("Cuenta activa (" + c + ")\nFecha de vencimiento: " + e + "\n\nRenovar al WhatsApp: +591 64134823\nWeb: "https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/" + ""https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/")
-            .setPositiveButton("WhatsApp", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(""https://wa.me" + "59164134823?text=Renovar%20" + c + c))))
-            .setNeutralButton("Abrir Web", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(""https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/" + ""https://" + "cosw.tv." + "coswbo.com" + "/cosw-tv/"))))
+            .setMessage("Cuenta activa (" + c + ")\nFecha de vencimiento: " + e + "\n\nRenovar al WhatsApp: +591 64134823\nWeb: https://coswbo.com")
+            .setPositiveButton("WhatsApp", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me" + c))))
+            .setNeutralButton("Abrir Web", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://coswbo.com"))))
             .setNegativeButton("Cerrar", null)
             .show();
     }
