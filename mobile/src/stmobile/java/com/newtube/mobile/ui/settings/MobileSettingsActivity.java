@@ -53,7 +53,7 @@ public class MobileSettingsActivity extends MobileActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState); showSubBanner();
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mobile_settings);
 
         registerBackHandler(this::handleBack);
@@ -72,7 +72,7 @@ public class MobileSettingsActivity extends MobileActivity {
 
     /** Opens a page of the tree on top of {@code from}, the page whose row was tapped. */
     public void openPage(@NonNull Fragment from, @NonNull String pageId) {
-        openPage(from, pageId, true, null);
+        if ("profile_info".equals(pageId)) { showSubBanner(); return; } openPage(from, pageId, true, null);
     }
 
     /** The search page, on top of the top level like any other page. */
@@ -142,8 +142,8 @@ public class MobileSettingsActivity extends MobileActivity {
         String e = p.getString("expires_at", "");
         if (e.isEmpty()) e = "Activo";
         new android.app.AlertDialog.Builder(this)
-            .setTitle("Suscripcion Activa")
-            .setMessage("Codigo: " + c + "\nVence: " + e + "\n\nRenovar al WhatsApp: +591 64134823\nWeb: https://cosw.tv." + "https://coswbo.com")
+            .setTitle("Informacion de perfil")
+            .setMessage("Cuenta activa (" + c + ")\nFecha de vencimiento: " + e + "\n\nRenovar al WhatsApp: +591 64134823\nWeb: https://cosw.tv." + "https://coswbo.com")
             .setPositiveButton("WhatsApp", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me" + c))))
             .setNeutralButton("Abrir Web", (d, w) -> startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://cosw.tv." + "https://coswbo.com"))))
             .setNegativeButton("Cerrar", null)

@@ -164,6 +164,7 @@ public final class SettingsPages {
 
         // MEETUBE: no account or coffee rows here - the You tab switches accounts, About thanks.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_app)));
+        rows.add(SettingsRow.page(R.drawable.ic_about_notifications, "Informacion de perfil", "Cuenta activa, vencimiento y contacto", "profile_info"));
         rows.add(SettingsRow.page(R.drawable.ic_settings_general, context.getString(R.string.mobile_settings_general),
                 context.getString(R.string.mobile_settings_general_summary), GENERAL));
         rows.add(SettingsRow.page(R.drawable.ic_settings_customize, context.getString(R.string.mobile_settings_customize),
